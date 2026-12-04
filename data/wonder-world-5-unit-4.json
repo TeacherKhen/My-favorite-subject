@@ -1,0 +1,216 @@
+{
+  "format": "wonder-world-5-unit-4",
+  "version": 1,
+  "subjects": [
+    {
+      "id": "art",
+      "name": "art",
+      "image": "assets/subjects/art.png",
+      "spelling": "art",
+      "emoji": "🎨"
+    },
+    {
+      "id": "chinese",
+      "name": "Chinese",
+      "image": "assets/subjects/Chinese.png",
+      "spelling": "Chinese",
+      "emoji": "🀄"
+    },
+    {
+      "id": "english",
+      "name": "English",
+      "image": "assets/subjects/English.png",
+      "spelling": "English",
+      "emoji": "📚"
+    },
+    {
+      "id": "math",
+      "name": "math",
+      "image": "assets/subjects/math.png",
+      "spelling": "math",
+      "emoji": "➗"
+    },
+    {
+      "id": "music",
+      "name": "music",
+      "image": "assets/subjects/music.png",
+      "spelling": "music",
+      "emoji": "🎵"
+    },
+    {
+      "id": "pe",
+      "name": "PE",
+      "image": "assets/subjects/PE.png",
+      "spelling": "PE",
+      "emoji": "⚽"
+    },
+    {
+      "id": "science",
+      "name": "science",
+      "image": "assets/subjects/science.png",
+      "spelling": "science",
+      "emoji": "🔬"
+    },
+    {
+      "id": "social",
+      "name": "social studies",
+      "image": "assets/subjects/social studies.png",
+      "spelling": "social studies",
+      "emoji": "🌍"
+    },
+    {
+      "id": "native",
+      "name": "native languages",
+      "image": "assets/subjects/native languages.png",
+      "spelling": "native languages",
+      "emoji": "💬"
+    },
+    {
+      "id": "integrative",
+      "name": "integrative activities",
+      "image": "assets/subjects/integrative activites.png",
+      "spelling": "integrative activites",
+      "emoji": "🧩"
+    },
+    {
+      "id": "it",
+      "name": "information technology",
+      "image": "assets/subjects/information technology.png",
+      "spelling": "information technology",
+      "emoji": "💻"
+    }
+  ],
+  "students": [
+    "Student 1",
+    "Student 2",
+    "Student 3",
+    "Student 4",
+    "Student 5",
+    "Student 6",
+    "Student 7",
+    "Student 8",
+    "Student 9",
+    "Student 10"
+  ],
+  "spot": {
+    "background": "assets/spot.png",
+    "items": {
+      "left": [
+        {
+          "id": "L-art",
+          "subjectId": "art",
+          "label": "art",
+          "type": "image",
+          "x": 18,
+          "y": 24,
+          "size": 1
+        },
+        {
+          "id": "L-english",
+          "subjectId": "english",
+          "label": "English",
+          "type": "image",
+          "x": 48,
+          "y": 20,
+          "size": 1
+        },
+        {
+          "id": "L-math",
+          "subjectId": "math",
+          "label": "math",
+          "type": "image",
+          "x": 77,
+          "y": 28,
+          "size": 1
+        },
+        {
+          "id": "L-music",
+          "subjectId": "music",
+          "label": "music",
+          "type": "image",
+          "x": 27,
+          "y": 68,
+          "size": 1
+        },
+        {
+          "id": "L-pe",
+          "subjectId": "pe",
+          "label": "PE",
+          "type": "image",
+          "x": 57,
+          "y": 70,
+          "size": 1
+        },
+        {
+          "id": "L-social",
+          "subjectId": "social",
+          "label": "social studies",
+          "type": "image",
+          "x": 82,
+          "y": 68,
+          "size": 1
+        }
+      ],
+      "right": [
+        {
+          "id": "R-art",
+          "subjectId": "art",
+          "label": "art",
+          "type": "image",
+          "x": 18,
+          "y": 24,
+          "size": 1
+        },
+        {
+          "id": "R-chinese",
+          "subjectId": "chinese",
+          "label": "Chinese",
+          "type": "image",
+          "x": 48,
+          "y": 20,
+          "size": 1
+        },
+        {
+          "id": "R-math",
+          "subjectId": "math",
+          "label": "math",
+          "type": "image",
+          "x": 77,
+          "y": 28,
+          "size": 1
+        },
+        {
+          "id": "R-science",
+          "subjectId": "science",
+          "label": "science",
+          "type": "image",
+          "x": 27,
+          "y": 68,
+          "size": 1
+        },
+        {
+          "id": "R-pe",
+          "subjectId": "pe",
+          "label": "PE",
+          "type": "image",
+          "x": 57,
+          "y": 70,
+          "size": 1
+        },
+        {
+          "id": "R-native",
+          "subjectId": "native",
+          "label": "native languages",
+          "type": "image",
+          "x": 82,
+          "y": 68,
+          "size": 1
+        }
+      ]
+    }
+  },
+  "assets": {},
+  "settings": {
+    "allowGroups": false
+  }
+}
