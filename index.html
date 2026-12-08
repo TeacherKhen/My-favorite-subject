@@ -1017,6 +1017,41 @@
 }
 @media(prefers-reduced-motion:reduce){#slide2 .spelling-playfield .letter-tile.flying-letter{animation:none!important}}
 
+
+/* ===== Requested-only refinements: present subjects and larger sentence text ===== */
+.present-subjects-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 13px;border-radius:12px;background:linear-gradient(110deg,#5878ff,#8068ed);
+  color:#fff;font:800 10px var(--ui);letter-spacing:.7px;white-space:nowrap;
+  box-shadow:0 5px 14px #526fe333;transition:.2s
+}
+.present-subjects-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+@media(max-width:620px){.present-subjects-btn{padding:7px 9px;font-size:9px}}
+
+/* Game 3 – larger speaking prompts and answer models, without changing the layout. */
+#slide3 .speech-bubble strong{font-size:clamp(27px,2.8vw,42px)!important;line-height:1.2!important}
+#slide3 #partnerAnswers{gap:clamp(8px,1.1vh,14px)!important}
+#slide3 #partnerAnswers span{white-space:nowrap}
+#slide3 #partnerAnswers .player-label{font-size:clamp(9px,.8vw,12px)!important}
+@media(max-width:850px){
+  #slide3 .speech-bubble strong{font-size:clamp(20px,3vw,30px)!important}
+  #slide3 #partnerAnswers span{white-space:normal}
+}
+
+/* Game 4 – larger model sentences, each question/answer kept to one line.
+   The subject and student strips sit slightly lower for clearer separation. */
+#slide4 .strip-sentence-card strong{font-size:clamp(24px,2.55vw,39px)!important;line-height:1.22!important}
+#slide4 .strip-sentence-card strong br{display:block!important}
+#slide4 .strip-sentence-card strong,#slide4 .strip-sentence-card .sentence-answer{white-space:nowrap}
+#slide4 .strip-sentence-card .sentence-answer{display:block!important;margin-top:6px!important}
+#slide4 .strip-label-row{margin-top:clamp(22px,3vh,34px)!important}
+#slide4 .strip-window{margin-bottom:clamp(10px,1.5vh,18px)!important}
+#slide4 .strip-controls{margin-top:clamp(12px,1.8vh,22px)!important}
+@media(max-width:850px){#slide4 .strip-sentence-card strong{font-size:clamp(19px,2.8vw,27px)!important}}
+@media(max-width:560px){
+  #slide4 .strip-sentence-card strong{font-size:clamp(16px,3.5vw,21px)!important}
+  #slide4 .strip-label-row{margin-top:16px!important}
+}
 </style>
 </head>
 <body>
@@ -1049,7 +1084,7 @@
       </section>
 
       <section class="slide spot-slide" data-slide="2" id="slide1">
-        <div class="slide-heading"><div><span class="kicker">GAME 01 · LOOK CLOSELY</span><h2>Spot the Difference!</h2><p>Find the subjects that are different on the two sides.</p></div><div class="spot-header-actions"><a class="youtube-song-link" href="https://www.youtube.com/watch?v=sGOqhmw76v4" target="_blank" rel="noopener noreferrer" aria-label="Open the lesson song on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg><span>WATCH SONG</span></a><div class="progress-pill">01 <span>/</span> 07</div></div></div>
+        <div class="slide-heading"><div><span class="kicker">GAME 01 · LOOK CLOSELY</span><h2>Spot the Difference!</h2><p>Find the subjects that are different on the two sides.</p></div><div class="spot-header-actions"><button type="button" class="present-subjects-btn" id="presentSubjects">✦ PRESENT SUBJECTS</button><a class="youtube-song-link" href="https://www.youtube.com/watch?v=sGOqhmw76v4" target="_blank" rel="noopener noreferrer" aria-label="Open the lesson song on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg><span>WATCH SONG</span></a><div class="progress-pill">01 <span>/</span> 07</div></div></div>
         <div class="spot-board" id="spotBoard">
           <div class="spot-side"><div class="side-label"><span class="side-dot blue"></span> PICTURE A</div><div class="spot-canvas" id="spotLeft"></div></div>
           <div class="spot-divider"><span>VS</span></div>
@@ -1234,7 +1269,8 @@ function selectSpotItem(side,item,el){
  };
 }
 function showSpotComplete(){const grid=$('#subjectRevealGrid');grid.innerHTML=state.subjects.map(s=>`<div class="subject-mini">${imageMarkup(s)}<span>${escapeHtml(s.name)}</span></div>`).join('');$('#spotComplete').classList.remove('hidden');playSfx('bling')}
-$('#spotContinue').onclick=()=>showSlide(3);
+$('#presentSubjects').onclick=()=>showSpotComplete();
+ $('#spotContinue').onclick=()=>showSlide(3);
 
 // --- Slide 3: Spelling ---
 let spellLetters=[],spellSlots=[],spellWordLengths=[];
